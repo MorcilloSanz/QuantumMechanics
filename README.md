@@ -1,2 +1,3 @@
 # QuantumMechanics
-Finding the solutions of the Schrödinger Equation analytically
+
+![](img/img.png)

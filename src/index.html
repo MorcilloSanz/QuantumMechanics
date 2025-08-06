@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum mechanics</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"
+        onload="renderMathInElement(document.body);"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            renderMathInElement(document.body, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "$", right: "$", display: false}
+            ]
+            });
+        });
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>Schrödinger Equation</h1>
+            <p class="subtitle">Quantum mechanics</p>
+        </div>
+        <div class="header-right">
+            <a href="https://github.com/MorcilloSanz/QuantumMechanics" target="_blank" class="github-button">
+                GitHub
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div class="math">
+            <div class="card">
+                <h3>Time-dependent Schrödinger Equation in $\mathbb{R}$</h3>
+                <p>
+                    The Schrödinger equation is a fundamental equation in quantum mechanics that describes how the quantum state of a system evolves over time. 
+                    It determines the behavior of particles at the atomic and subatomic scale using wavefunctions. This equation is essential for understanding 
+                    the dynamics and probabilities of quantum systems.
+                </p>
+                <p>$$i\hbar \frac{\partial}{\partial t} \Psi\left(x;t\right) = \left[ -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + V \right] \Psi\left(x;t\right)$$</p>
+                <p>In this case, this equation represents a free particle in quantum mechanics, where the potential $V$ is constant and the solutions are plane waves. $\hbar$ is the reduced Planck constant and $m$ is the mass of the particle.</p>
+                <p>The probability density of finding the particle at position $x$ at time $t$ is given by the square of the modulus of the wavefunction:</p>
+                <p>$$P(x;t) = |\Psi(x;t)|^2 = \Psi^*(x;t) \Psi(x;t)$$</p>
+                <p>where $\Psi^*$ denotes the complex conjugate of $\Psi$. This probability density must be normalized so that the total probability of finding the particle somewhere in space is 1:</p>
+                <p>$$\int_{-\infty}^{\infty} |\Psi(x;t)|^2 \, dx = 1$$</p>
+                <hr>
+                <p><b class="point">1. Separation of variables:</b> to solve the Schrödinger equation using separation of variables, assume the wave function can be written as a product of spatial and temporal parts. Substitute this form into the equation, separate the variables, and solve the resulting ordinary differential equations independently.</p>
+                <p>$$i\hbar \frac{\partial}{\partial t} \Psi\left(x;t\right) = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} \Psi\left(x;t\right) + V \Psi\left(x;t\right) \quad \text{and} \quad \boxed{\Psi\left(x;t\right) = \psi\left( x\right) T\left( t\right)}$$</p>
+                <p>$$i\hbar \psi \frac{dT}{dt} = -\frac{\hbar^2}{2m} T \frac{d^2 \psi}{dx^2} + V \psi T = T \left( -\frac{\hbar^2}{2m} \frac{d^2 \psi}{dx^2} + V \psi \right)$$</p>
+                <p>$$i\hbar \frac{1}{T} \frac{dT}{dt} = \frac{1}{\psi} \left( -\frac{\hbar^2}{2m} \frac{d^2 \psi}{dx^2} + V \psi \right) = -\frac{\hbar^2}{2m} \frac{1}{\psi} \frac{d^2 \psi}{dx^2} + V$$</p>
+                <p>$$i\hbar \frac{1}{T} \frac{dT}{dt} = -\frac{\hbar^2}{2m} \frac{1}{\psi} \frac{d^2 \psi}{dx^2} + V = \lambda$$</p>
+                <p>Thus, we arrive at the following system of ordinary differential equations (ODEs):</p>
+                <p>
+                    $$
+                    \begin{cases}
+                    i\hbar \frac{1}{T} \frac{dT}{dt} = \lambda \\
+                    -\frac{\hbar^2}{2m} \frac{1}{\psi} \frac{d^2 \psi}{dx^2} + V = \lambda
+                    \end{cases}
+                    $$
+                </p>
+                <hr>
+                <p><b class="point">2. First equation:</b> this is a first-order linear ODE describing the time evolution of a quantum system's phase.</p>
+                <p>$$i\hbar \frac{1}{T} \frac{dT}{dt} = \lambda \quad \Rightarrow \quad \frac{1}{T}dT = \frac{\lambda}{i\hbar}dt = -\frac{i\lambda}{\hbar}dt$$</p>
+                <p>$$\int \frac{1}{T} dT = -\frac{i\lambda}{\hbar} \int dt \quad \Rightarrow \quad \ln(T) = -\frac{i\lambda}{\hbar} t + C$$</p>
+                <p>$$\boxed{T(t) = e^{-\frac{i\lambda}{\hbar} t}}$$</p>
+                <hr>
+                <p><b class="point">3. Second equation:</b> this is the time-independent Schrödinger equation describing the spatial behavior and energy eigenvalues of a quantum particle in a potential.</p>
+                <p>$$-\frac{\hbar^2}{2m} \frac{1}{\psi} \frac{d^2 \psi}{dx^2} + V = \lambda \quad \Rightarrow \quad \frac{d^2 \psi}{dx^2} = -\frac{(\lambda - V)2m}{\hbar^2} \psi$$</p>
+                <p>$$\text{let} \quad k^2 = \frac{(\lambda - V)2m}{\hbar^2} \quad \text{so,} \quad \frac{d^2 \psi}{dx^2} + k^2 \psi = 0$$</p>
+                <p>$$\text{As} \quad \psi = e^{rx} \quad \Rightarrow \quad \frac{d \psi}{dx} = re^{rx} \quad \Rightarrow \quad \frac{d^2 \psi}{dx^2} = r^2 e^{rx}$$</p>
+                <p>$$r^2 e^{rx} + k^2 e^{rx} = 0 \quad \Rightarrow \quad e^{rx} \left( r^2 + k^2 \right) = 0$$</p>
+                <p>$$r^2 + k^2 = 0 \quad \Rightarrow \quad r^2 = -k^2 \quad \Rightarrow \quad r = \pm ik$$</p>
+                <p>$$\psi(x) = e^{ikx}, \quad e^{-ikx}$$</p>
+                <p>As we have two solutions the linear combination between them contains all the possible solutions. So the general solution is nothing but:</p>
+                <p>$$\boxed{\psi(x) = Ae^{ikx} + Be^{-ikx}}$$</p>
+                <hr>
+                <p><b class="point">4. Final solution:</b> as we assumed that $\Psi(x;t)$ must be the product of the functions $\psi(x)$ and $T(t)$, we can find the final solution.</p>
+                <p>$$\Psi(x;t) = \psi(x) T(t)$$</p>
+                <p>$$\Psi(x;t) = \left( Ae^{ikx} + Be^{-ikx} \right) e^{-\frac{i\lambda}{\hbar} t} = Ae^{ikx -\frac{i\lambda}{\hbar} t} + Be^{-ikx -\frac{i\lambda}{\hbar} t} = $$</p>
+                <p>$$ = Ae^{i(kx -\frac{\lambda}{\hbar} t)} + Be^{-i(kx +\frac{\lambda}{\hbar} t)}$$</p>
+                <p><b>Demonstration of $\lambda = E$:</b> from the step 1 we have the following equation,</p>
+                <p>$$i\hbar \frac{1}{T} \frac{dT}{dt} = \frac{1}{\psi} \left( -\frac{\hbar^2}{2m} \frac{d^2 \psi}{dx^2} + V \psi \right) = \lambda$$</p>
+                <p>$$\frac{1}{\psi} \left( -\frac{\hbar^2}{2m} \frac{d^2 \psi}{dx^2} + V \psi \right) = \lambda \quad \Rightarrow \quad -\frac{\hbar^2}{2m} \frac{d^2 \psi}{dx^2} + V \psi = \lambda \psi$$</p>
+                <p>As the Hamiltonian operator $\hat{H}$ is defined as:</p>
+                <p>$$\hat{H} = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + V$$</p>
+                <p>We have the following:</p>
+                <p>$$-\frac{\hbar^2}{2m} \frac{d^2 \psi}{dx^2} + V \psi = \lambda \psi \quad \Rightarrow \quad \hat{H}\psi = \lambda \psi$$</p>
+                <p>If we take a look at the time-independent Schrödinger equation $\hat{H}\psi = E \psi$ and considering that $\psi$ does not depend on time we can see that:</p>
+                <p>$$\hat{H}\psi = \lambda \psi \quad \Leftrightarrow \quad \hat{H}\psi = E \psi$$</p>
+                <p>Thus $\lambda = E$, and replacing:</p>
+                <p>$$\Psi(x;t) = Ae^{i(kx -\frac{E}{\hbar} t)} + Be^{-i(kx + \frac{E}{\hbar} t)} \quad \text{if} \quad \omega = \frac{E}{\hbar}:$$</p>
+                <p>$$\boxed{\Psi(x;t) = Ae^{i(kx -\omega t)} + Be^{-i(kx + \omega t)}}$$</p>
+                <p>As we are dealing with a free particle, $V = 0$ so:</p>
+                <p>$$k^2 = \frac{(\lambda - V)2m}{\hbar^2} = \frac{\lambda 2m}{\hbar^2} = \frac{E 2m}{\hbar^2} \quad \Rightarrow \quad E = \frac{\hbar^2 k^2}{2m} \quad \text{and} \quad \omega = \frac{\hbar k^2}{2m}$$</p>
+                <hr>
+                <p><b class="point">5. Wave packet:</b> The $\Psi(x;t)$ function represents a plane wave that extends infinitely. In quantum mechanics, a single wave does not represent a localized particle. To achieve that, a continuous superposition of many waves (wave packet) with different values of $k$, centered around a $k_0$, is required. The wave packet has the following form:</p>
+                <p>$$\Psi(x;t) = \int_{-\infty}^{\infty}a(k)e^{i(kx - \omega(k)t)} dk$$</p>
+                <p>We are only considering $e^{i(kx - \omega(k)t)}$ because if $\omega(k) < 0$ then we have $e^{-i(kx + \omega t)}$. So the function $\omega(k)$ works for both $e^{i(kx - \omega t)}$ and $e^{-i(kx + \omega t)}$.</p>
+                <p>This wave packet is created from the inverse Fourier transform, where $a(k)$ is the amplitude of the component with wavenumber $k$ (also called the envelope function). $\omega(k) = \frac{\hbar k^2}{2m}$ for free particles is the dispersion relation in non-relativistic quantum mechanics.</p>
+                <p>The most common form for a quantum wave packet is to use a Gaussian distribution centered at $k_0$:</p>
+                <p>$$a(k) = \frac{1}{\sqrt{2 \pi \sigma^2}}e^{- \frac{(k - k_0)^2}{2 \sigma^2}}$$</p>
+                <p>Where $k_0$ is the central wavenubmer (mean value of the momentum), and $\sigma$ is the width of the packet in k-space (inversely proportional to the spatial width).</p>
+                <p>Substituting $a(k)$ into the integral:</p>
+                <p>$$\boxed{\Psi(x;t) = \int_{-\infty}^{\infty} \frac{1}{\sqrt{2 \pi \sigma^2}}e^{- \frac{(k - k_0)^2}{2 \sigma^2}} e^{i(kx - \omega(k)t)} dk = \frac{1}{\sqrt{2 \pi \sigma^2}} \int_{-\infty}^{\infty} e^{- \frac{(k - k_0)^2}{2 \sigma^2}} e^{i(kx - \omega(k)t)} dk}$$</p>
+                <p>This integral cannot always be solved (although it can be approximated numerically).</p>
+                <hr>
+                <p><b class="point">6. Case with analytical solution:</b> in the particular case where $t=0$, the previous expression becomes the inverse Fourier transform of a Gaussian and results in</p>
+                <p>$$\Psi(x;0) = \frac{1}{\sqrt{2 \pi \sigma^2}} \int_{-\infty}^{\infty} e^{- \frac{(k - k_0)^2}{2 \sigma^2}} e^{ikx} dk = e^{i k_0 x}e^{-\frac{x^2 \sigma^2}{2}}$$</p>
+                <hr>
+                <p><b class="point">7. Conclusion:</b> unlike $e^{i(kx - \omega t)}$ the wave packet has a maximum probability of finding the particle within a finite region of space.</p>
+                <p>The packet propagates with a group velocity:</p>
+                <p>$$v_g = \frac{d \omega}{dk} = \frac{\hbar k_0}{m}$$</p>
+                <p>But it also spreads over time, because different k-components travel at different velocities.</p>
+            </div>
+        </div>
+
+    </main>
+</body>
+</html>
